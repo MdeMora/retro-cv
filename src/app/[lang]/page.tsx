@@ -10,7 +10,7 @@ export async function generateStaticParams() {
 }
 
 async function LangPage({ params }: { params: { lang: string } }) {
-  const dict = await getDictionary(params.lang as string);
+  const dict = await getDictionary((await params).lang as string);
   return <HomePage dict={dict} />;
 }
 
