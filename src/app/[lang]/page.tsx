@@ -9,9 +9,17 @@ export async function generateStaticParams() {
   }));
 }
 
-async function LangPage({ params }: { params: { lang: string } }) {
+async function LangPage({
+  params,
+  searchParams,
+}: {
+  params: { lang: string };
+  searchParams: { [key: string]: string | string[] | undefined };
+}) {
   const dict = await getDictionary(params.lang as string);
-  return <HomePage dict={dict} />;
+  const showPanel = (await searchParams.panel) === "work";
+
+  return <HomePage dict={dict} showPanel={showPanel} />;
 }
 
 export default LangPage;
