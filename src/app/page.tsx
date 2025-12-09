@@ -6,6 +6,6 @@ export const metadata = {
   description: "Miguel de Mora's personal website",
 };
 
-export default function Home() {
+export default async function Home() {
   return <HomePage dict={dict} />;
 }
