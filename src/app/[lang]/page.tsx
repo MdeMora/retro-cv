@@ -17,7 +17,7 @@ async function LangPage({
   searchParams: { [key: string]: string | string[] | undefined };
 }) {
   const dict = await getDictionary(params.lang as string);
-  const showPanel = (await searchParams.panel) === "work";
+  const showPanel = (searchParams.panel as string) === "work";
 
   return <HomePage dict={dict} showPanel={showPanel} />;
 }
