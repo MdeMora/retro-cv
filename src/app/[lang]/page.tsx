@@ -11,15 +11,12 @@ export async function generateStaticParams() {
 
 async function LangPage({
   params,
-  searchParams,
 }: {
-  params: { lang: string };
-  searchParams: { [key: string]: string | string[] | undefined };
+  params: Promise<{ lang: string }>;
 }) {
-  const dict = await getDictionary(params.lang as string);
-  const showPanel = (searchParams.panel as string) === "work";
+  const dict = await getDictionary((await params).lang as string);
 
-  return <HomePage dict={dict} showPanel={showPanel} />;
+  return <HomePage dict={dict} />;
 }
 
 export default LangPage;

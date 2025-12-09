@@ -1,15 +1,12 @@
-import LangButton from "@/components/LangButton";
-import ThemeButton from "@/components/ThemeButton";
-import WorkExperiencePanel from "@/components/WorkExperiencePanel";
+import WorkExperienceManager from "@/components/WorkExperienceManager";
 import ArrowIcon from "@/icons/ArrowIcon";
 import Link from "next/link";
 
 interface HomePageProps {
   dict: any;
-  showPanel: boolean;
 }
 
-const HomePage = ({ dict, showPanel }: HomePageProps) => {
+const HomePage = ({ dict }: HomePageProps) => {
   const date = new Date().getFullYear();
 
   return (
@@ -34,25 +31,25 @@ const HomePage = ({ dict, showPanel }: HomePageProps) => {
           <p className="text-balance text-xl">
             {dict.section2}{" "}
             <span className="font-bold text-boomwriter ">
-              <Link href="https://boomwriter.com/">BoomWriter</Link>
+              <Link href="https://boomwriter.com/" target="_blank" rel="noopener noreferrer">BoomWriter</Link>
             </span>
             ,{" "}
             <span className="font-bold text-torii ">
-              <Link href="https://torii.studio/">Torii Studio</Link>
+              <Link href="https://torii.studio/" target="_blank" rel="noopener noreferrer">Torii Studio</Link>
             </span>
             ,{" "}
             <span className="font-bold text-rtve ">
-              <Link href="https://www.rtve.es/lab/">RTVE lab</Link>
+              <Link href="https://www.rtve.es/lab/" target="_blank" rel="noopener noreferrer">RTVE lab</Link>
             </span>{" "}
             {dict.and}{" "}
             <span className="font-bold text-geek">
-              <Link href="https://geek.live/">Geek</Link>
+              <Link href="https://geek.live/" target="_blank" rel="noopener noreferrer">Geek</Link>
             </span>
           </p>{" "}
           <p className="mt-8 text-balance text-xl">
             {dict.rightNow}{" "}
             <span className="font-bold text-promofarma">
-              <Link href="https://promofarma.com/">Promofarma</Link>
+              <Link href="https://promofarma.com/" target="_blank" rel="noopener noreferrer">Promofarma</Link>
             </span>{" "}
             .
           </p>
@@ -64,19 +61,9 @@ const HomePage = ({ dict, showPanel }: HomePageProps) => {
             <Link href="https://www.linkedin.com/in/mdemora/">linkedin</Link>
             <Link href="https://github.com/MdeMora">github</Link>
           </nav>
-          <div className="flex max-w-100px m-auto gap-4">
-            <Link
-              href="?panel=work"
-              className="text-gray-700 dark:text-white p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            >
-              Work Experience
-            </Link>
-            <ThemeButton />
-            <LangButton />
-          </div>
+          <WorkExperienceManager />
         </section>
       </div>
-      <WorkExperiencePanel showPanel={showPanel} />
     </main>
   );
 };
